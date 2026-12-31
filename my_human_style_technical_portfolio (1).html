@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Technical Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#222b36;font:16px/1.7 Arial,Helvetica,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:0 22px}header{background:#202f45;color:#fff;padding:52px 0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:0 0 12px}header p{max-width:680px;color:#e0e6ee;margin:0}
+main{padding:28px 0 55px}section{margin:25px 0}h2{font-size:23px;margin:0 0 12px;color:#20344f}
+.card{background:#fff;border:1px solid #e1e5eb;border-radius:10px;padding:20px;margin:12px 0}
+h3{margin:0 0 7px;font-size:18px;color:#253b59}p{margin:8px 0}.muted{color:#657181;font-size:14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}.skills span{background:#edf1f6;border-radius:5px;padding:5px 10px;font-size:14px}
+a{color:#2459ad}pre{background:#202b3a;color:#f4f6fa;padding:16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5}
+.note{background:#fff8e8;border-left:4px solid #d49a27;padding:13px 16px;border-radius:5px}
+footer{background:#202f45;color:#dbe2eb;padding:20px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Python, Statistics & Computational Mathematics</h1>
+<p>A collection of my learning, practice and technical work in programming, data analysis and checking mathematical results.</p>
+</div></header>
+<main class="wrap">
+<section>
+<h2>About Me</h2>
+<div class="card">
+<p>I enjoy working through technical problems and understanding why a result is correct. I use Python for calculations and data analysis, and I also have experience with C++. I am particularly interested in statistics, numerical methods and evaluating the accuracy of answers produced by AI models.</p>
+<p>When I work on a problem, I try to break it into smaller steps, check the calculations independently and test unusual cases rather than relying on a result just because it looks reasonable.</p>
+</div>
+</section>
+<section>
+<h2>Skills and Areas of Interest</h2>
+<div class="card"><div class="skills">
+<span>Python</span><span>C++</span><span>Statistics</span><span>Data analysis</span>
+<span>NumPy</span><span>Pandas</span><span>Algorithms</span><span>Numerical calculations</span>
+<span>Mathematical problem-solving</span><span>AI answer checking</span><span>Testing and debugging</span>
+</div></div>
+</section>
+<section>
+<h2>Practice Projects</h2>
+<div class="card">
+<h3>1. Exploring a dataset with Python</h3>
+<p>I use a small dataset to calculate its mean, median and standard deviation. I also look for values that are far from the rest of the observations.</p>
+<p>The important part is deciding what an unusual value means. A value should not be deleted just because it is different; it needs to be checked against the source and the context first.</p>
+<p class="muted">Tools: Python, NumPy and Pandas. This is a practice project; I will add my code and results here after testing them.</p>
+</div>
+<div class="card">
+<h3>2. Comparing ways to calculate variance</h3>
+<p>I am studying how variance can be calculated when the numbers are very large but their differences are small. In this situation, ordinary floating-point calculations can lose precision.</p>
+<p>I compare the two-pass approach with Welford’s method and consider which is more suitable for data that arrives one observation at a time.</p>
+<p class="muted">Focus: numerical accuracy, memory use and testing. Add implementation and measured results before treating this as a finished project.</p>
+</div>
+<div class="card">
+<h3>3. Checking mathematical answers from AI</h3>
+<p>For this type of evaluation, I first work out the answer myself. I then compare the AI response with my calculation and check the formulas and reasoning, not just the final number.</p>
+<p>I also try simple and edge-case examples to see whether the same method continues to work. If I find a mistake, I record what went wrong and show the corrected result.</p>
+<p class="muted">Focus: mathematical accuracy, clear reasoning and fair evaluation. Include only examples you have personally checked.</p>
+</div>
+<div class="card">
+<h3>4. Programming and edge-case practice</h3>
+<p>I practise writing small Python and C++ programs and checking how they behave with empty inputs, repeated values, missing data and boundary cases. I compare program output with results I can calculate by hand.</p>
+<p class="muted">Add links to your source code and test cases once they are ready.</p>
+</div>
+</section>
+<section>
+<h2>Example Python Code</h2>
+<div class="card">
+<p>This short example calculates basic statistics and flags possible outliers using the IQR rule.</p>
+<pre>import numpy as np
+
+data = np.array([12, 14, 13, 15, 14, 100], dtype=float)
+
+print("Mean:", np.mean(data))
+print("Median:", np.median(data))
+print("Standard deviation:", np.std(data, ddof=1))
+
+q1, q3 = np.percentile(data, [25, 75])
+iqr = q3 - q1
+low = q1 - 1.5 * iqr
+high = q3 + 1.5 * iqr
+
+outliers = data[(data &lt; low) | (data &gt; high)]
+print("Possible outliers:", outliers)</pre>
+<p class="muted">The IQR rule only points out values worth investigating. It does not tell us whether a value is an error.</p>
+</div>
+</section>
+<section>
+<h2>How I Check My Work</h2>
+<div class="card">
+<p>I try to follow a straightforward process:</p>
+<ul>
+<li>Understand the question and identify the assumptions.</li>
+<li>Work out a reference answer independently where possible.</li>
+<li>Test the code with small examples and unusual inputs.</li>
+<li>Compare results with a trusted calculation or library.</li>
+<li>Explain any difference and state what I cannot yet confirm.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Contact and Links</h2>
+<div class="card">
+<p><strong>GitHub:</strong> Add your public GitHub profile link here.</p>
+<p><strong>Email:</strong> Add a professional email address here.</p>
+<p class="muted">I have not listed publications or client projects because I do not want to claim work that I cannot show.</p>
+</div>
+</section>
+<div class="note"><strong>Before sharing:</strong> Add your GitHub link, upload the code for each project, and make sure you can explain and demonstrate the work yourself. Update the project descriptions to match what you have actually completed.</div>
+</main>
+<footer><div class="wrap">Personal technical portfolio · Python · Statistics · Computational Mathematics</div></footer>
+</body>
+</html>
